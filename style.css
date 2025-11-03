@@ -1,0 +1,194 @@
+
+  body {
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+    background: #f5f7ff;
+    color: #333;
+  }
+
+  /* Hero Section */
+  #home {
+    position: relative;
+    overflow: hidden;
+  }
+
+  #home::before {
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle at 30% 30%, #0f6cff, transparent 70%);
+    opacity: 0.3;
+    top: -20%;
+    left: -10%;
+    z-index: 0;
+  }
+
+  .hero-carousel img {
+    height: 70vh;
+    object-fit: cover;
+    filter: brightness(75%);
+    position: relative;
+    z-index: 5;
+  }
+
+  .carousel-caption {
+    background: rgba(0,0,0,0.4);
+    padding: 2rem;
+    border-radius: 12px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Stats Section */
+  .stats {
+    position: relative;
+    overflow: hidden;
+    color: white;
+    padding: 80px 0;
+    background: linear-gradient(135deg, #0f6cff 0%, #2f9eff 100%);
+  }
+
+  .stats::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.1), transparent 70%);
+    top: -50%;
+    left: -50%;
+    z-index: 0;
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Programs Section */
+  #programs {
+    position: relative;
+    padding: 80px 0;
+    background: #f0f4ff;
+    overflow: hidden;
+  }
+
+  #programs::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(15,108,255,0.1);
+    border-radius: 50%;
+    top: 20%;
+    left: -50px;
+    z-index: 0;
+  }
+
+  #programs::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: rgba(47,158,255,0.1);
+    border-radius: 50%;
+    bottom: 0;
+    right: -100px;
+    z-index: 0;
+  }
+
+  .program-card {
+    transition: transform 0.4s, box-shadow 0.4s;
+    position: relative;
+    z-index: 1;
+  }
+
+  .program-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  }
+
+  /* Admissions Section */
+  #admissions {
+    position: relative;
+    padding: 80px 0;
+    background: linear-gradient(135deg, #eef2ff, #ffffff);
+    overflow: hidden;
+  }
+
+  #admissions::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: rgba(15,108,255,0.08);
+    border-radius: 50%;
+    top: 10%;
+    left: 10%;
+    z-index: 0;
+  }
+
+  #admissions::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(47,158,255,0.08);
+    border-radius: 50%;
+    bottom: -50px;
+    right: 0;
+    z-index: 0;
+  }
+
+  /* Contact Section */
+  #contact {
+    position: relative;
+    padding: 80px 0;
+    background: #f3f6ff;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(15,108,255,0.08), transparent 70%);
+    top: -50px;
+    left: -100px;
+    z-index: 0;
+  }
+
+  /* Footer */
+  footer {
+    position: relative;
+    background: linear-gradient(to right, #0f6cff, #2f9eff);
+    color: white;
+    padding: 40px 0;
+    overflow: hidden;
+  }
+
+  footer::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    top: -50px;
+    right: -50px;
+    z-index: 0;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    background: #1da25b95;
+    border: none;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: #2f9eff;
+  }

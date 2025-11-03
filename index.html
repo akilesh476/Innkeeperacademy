@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Innkeeper Academy — Excellence in Education</title>
+  <meta name="description" content="Innkeeper Academy — hospitality, culinary, tourism and professional training.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      background: linear-gradient(-45deg, #2f2f2f, #273f20, #214228, #050505);
+      background-size: 400% 400%;
+      animation: gradientBG 20s ease infinite;
+      color: #ffffff;
+      margin: 0;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Navbar */
+    .navbar {
+      backdrop-filter: blur(10px);
+      background: rgba(113, 111, 111, 0.7) !important;
+      transition: all 0.3s ease-in-out;
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #44b414;
+      animation: glowPulse 2s infinite alternate;
+    }
+    .navbar-brand:hover {
+      color: #52f06a;
+      text-shadow: 0 0 20px #52f06a, 0 0 40px #44b414;
+    }
+    .navbar-nav .nav-link {
+      font-weight: 500;
+      padding: 8px 15px;
+      color: #ffffff;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #52f06a;
+    }
+    .navbar-nav .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: #52f06a;
+      transition: width 0.3s ease;
+    }
+    .navbar-nav .nav-link:hover::after,
+    .navbar-nav .nav-link.active::after {
+      width: 100%;
+    }
+    @keyframes glowPulse {
+      0% { text-shadow: 0 0 5px #44b414; }
+      50% { text-shadow: 0 0 15px #52f06a; }
+      100% { text-shadow: 0 0 5px #44b414; }
+    }
+
+    /* Hero Carousel */
+    .hero-carousel img { height: 80vh; object-fit: cover; }
+    .carousel-caption {
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(6px);
+      padding: 1.5rem;
+      border-radius: 12px;
+    }
+
+    /* Stats Section */
+    .stats {
+      background: linear-gradient(-45deg, #542c39, #109e9a, #06123b, #035b0c);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: white;
+      padding: 50px 0;
+    }
+    .stat-box {
+      padding: 20px;
+      text-align: center;
+      border-width: 3px !important;
+      border-style: solid;
+      border-radius: 12px;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+      background: rgba(0,0,0,0.4);
+    }
+    .stat-logo {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      margin-bottom: 15px;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      cursor: pointer;
+    }
+    .stat-logo:hover {
+      transform: scale(1.2) rotate(5deg);
+      filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.5));
+    }
+
+    /* Program Cards */
+    .program-card {
+      border: none;
+      border-radius: 16px;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: transform .3s ease, box-shadow .3s ease;
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+    }
+    .program-card img { height: 200px; object-fit: cover; }
+    .program-card .card-title { color: #ffffff; }
+    .program-card .card-text { color: #ccc; }
+
+    /* Buttons */
+    .btn-enroll, .btn-explore {
+      background-color: #28a745;
+      border: none;
+      color: white;
+      font-weight: 600;
+      border-radius: 30px;
+      padding: 8px 18px;
+      box-shadow: 0 0 15px rgba(40, 167, 69, 0.8);
+      transition: all 0.3s ease;
+    }
+    .btn-enroll:hover, .btn-explore:hover {
+      background-color: #34d058;
+      box-shadow: 0 0 25px rgba(40, 167, 69, 1), 0 0 50px rgba(40, 167, 69, 0.8);
+      transform: scale(1.05);
+    }
+
+    /* Sections */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 50px 0;
+      margin-bottom: 30px;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(0,0,0,0.7);
+      padding: 20px 0;
+      color: #fff;
+      margin-top: 40px;
+      border-top: 1px solid #555;
+      position: relative;
+      z-index: 10;
+    }
+    footer a { color: #52f06a; }
+
+    /* About Us 3D */
+    .about-3d { perspective: 1000px; display: inline-block; }
+    .about-img {
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      border-radius: 12px;
+    }
+    .about-3d:hover .about-img {
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    /* Floating Arrows */
+    .floating-arrows {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 1000;
+    }
+    .arrow-btn {
+      background: rgba(0, 0, 0, 0.6);
+      border: none;
+      color: #52f06a;
+      font-size: 2rem;
+      padding: 10px 14px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    .arrow-btn:hover {
+      background: rgba(0, 0, 0, 0.9);
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbarNav" data-bs-offset="80" tabindex="0">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Innkeeper Academy</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#programs">Programs</a></li>
+        <li class="nav-item"><a class="nav-link" href="#admissions">Admissions</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home">
+  <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="images/ChatGPT Image Sep 20, 2025, 10_34_50 PM.png" class="d-block w-100" alt="Campus 1">
+        <div class="carousel-caption d-none d-md-block text-start">
+          <h1 class="fw-bold">Welcome to Innkeeper Academy</h1>
+          <p>Your Vision is our Mission</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="images/logo 2.jpg" class="d-block w-100" alt="Campus 2">
+        <div class="carousel-caption d-none d-md-block text-start">
+          <h1 class="fw-bold">Global Opportunities</h1>
+          <p>Study abroad and international exchange programs</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="images/ChatGPT Image Sep 20, 2025, 10_48_34 PM.png" class="d-block w-100" alt="Campus 3">
+        <div class="carousel-caption d-none d-md-block text-start">
+          <h1 class="fw-bold">Excellence in Hospitality</h1>
+          <p>Learn from the best professionals in the industry</p>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</section>
+
+<!-- About Us Section -->
+<section id="about" class="container mt-5">
+  <h1 class="mb-4 text-center">About Us</h1>
+  <div class="row align-items-center">
+    <div class="col-md-6">
+      <p>
+        Innkeeper Tourism & Hospitality Academy is a premier institution dedicated to shaping the next generation of professionals in hospitality, culinary arts, and tourism. 
+        Founded with a vision to provide world-class education, we combine hands-on experience, innovative teaching methods, and strong industry connections to ensure our students excel in their careers.
+      </p>
+      <p>
+        Our programs are designed to provide a perfect blend of theoretical knowledge and practical training. Students learn from experienced instructors, industry experts, and gain real-world exposure through internships, workshops, and live projects. 
+        We emphasize creativity, leadership, and professionalism, preparing graduates to thrive in a competitive global environment.
+      </p>
+      <p>
+        At Innkeeper Academy, we believe in nurturing talent, fostering innovation, and promoting sustainability in tourism and hospitality practices. Our mission is to empower students with the skills, confidence, and vision to make a lasting impact in the hospitality industry worldwide.
+      </p>
+      <a href="#programs" class="btn btn-explore mt-3">Explore Programs</a>
+    </div>
+    <div class="col-md-6 text-center">
+      <div class="about-3d">
+        <img src="images/photoshop edit 2.png" class="img-fluid shadow about-img" alt="About Innkeeper Academy">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Stats Section -->
+<section id="stats" class="stats">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-md-3">
+        <a href="https://www.instagram.com/" target="_blank" class="text-decoration-none">
+          <div class="stat-box" style="border-color:#E1306C;">
+            <img src="images/instagram-icon.png" class="stat-logo" alt="Instagram">
+            <h3 style="color:#E1306C;">10k Followers</h3>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-3">
+        <a href="https://www.facebook.com/" target="_blank" class="text-decoration-none">
+          <div class="stat-box" style="border-color:#1877F2;">
+            <img src="images/facebook-logo-facebook-icon-transparent-free-png.webp" class="stat-logo" alt="Facebook">
+            <h3 style="color:#1877F2;">12k Likes</h3>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-3">
+        <a href="https://www.tiktok.com/" target="_blank" class="text-decoration-none">
+          <div class="stat-box" style="border-color:#000;">
+            <img src="images/Tiktok, logo, social.png" class="stat-logo" alt="TikTok">
+            <h3 style="color:#e5d9d9;">8k Followers</h3>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-3">
+        <a href="https://www.linkedin.com/company/linkedin/" target="_blank" class="text-decoration-none">
+          <div class="stat-box" style="border-color:#1c8eea;">
+            <img src="images/social-media-logo-design.png" class="stat-logo" alt="LinkedIn">
+            <h3 style="color:#1c8eea;">5k Subscribers</h3>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Programs Section -->
+<section id="programs" class="container">
+  <h2 class="mb-4 text-center">Our Programs</h2>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card program-card">
+        <img src="images/Chef's Fiery Performance.jpeg" class="card-img-top" alt="Culinary">
+        <div class="card-body">
+          <h5 class="card-title">Culinary Arts</h5>
+          <p class="card-text">Learn to cook like a professional chef and master culinary techniques.</p>
+          <a href="Ourprogams1.html" class="btn btn-enroll">Enroll Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card program-card">
+        <img src="images/Hospitality services UAE.jpeg" class="card-img-top" alt="Hospitality">
+        <div class="card-body">
+          <h5 class="card-title">Hospitality Management</h5>
+          <p class="card-text">Become a leader in hotel, tourism, and event management industries.</p>
+          <a href="Ourprograms2.html" class="btn btn-enroll">Enroll Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card program-card">
+        <img src="images/Airport Photos - Download Free High-Quality Pictures _ Freepik.jpeg" class="card-img-top" alt="Tourism">
+        <div class="card-body">
+          <h5 class="card-title">Tourism Studies</h5>
+          <p class="card-text">Explore the world of travel, tourism marketing, and sustainable practices.</p>
+          <a href="Ourprograms3.html" class="btn btn-enroll">Enroll Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Documents Section -->
+<section id="documents" class="container mt-5">
+  <h2 class="mb-4 text-center">Company Documents</h2>
+  <div class="row justify-content-center g-4">
+    <!-- Word Document Card -->
+    <div class="col-md-5">
+      <div class="card program-card text-center">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Admission Form (Word)</h5>
+          <p class="card-text">Please fill and send by mail.</p>
+          <a href="documents/Application Form for Diploma  innk.docx" download class="btn btn-enroll me-2">
+            <i class="fa-solid fa-download me-2"></i>Download
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PowerPoint Document Card -->
+    <div class="col-md-5">
+      <div class="card program-card text-center">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Diploma Informations</h5>
+          <p class="card-text">Download these PowerPoint files to gain more information.</p>
+
+          <a href="documents/CITY & GUILDS8064-03_diploma_food_Beverages" download class="btn btn-enroll mb-2">
+            <i class="fa-solid fa-download me-2"></i>Food & Beverages
+          </a>
+          <a href="documents/CITY&GUILDS diploma_in_reception_Desk" download class="btn btn-enroll mb-2">
+            <i class="fa-solid fa-download me-2"></i>Reception Desk
+          </a>
+          <a href="documents/" download class="btn btn-enroll mb-2">
+            <i class="fa-solid fa-download me-2"></i>House Keeping 
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="container mt-5 mb-5 text-center">
+  <h2 class="mb-4">Contact Us: InnkeeperAcademy@gmail.com</h2>
+  <p>If you have any questions or would like to enroll, feel free to reach out.</p>
+  <!-- Click Here Button -->
+  <a href="contact.html" class="btn btn-enroll mt-3">
+    Click Here
+  </a>
+</section>
+
+<!-- Footer -->
+<footer class="text-center">
+  <div class="container">
+    <p>&copy; 2025 Innkeeper Academy. All rights reserved.</p>
+    <p>Follow us on 
+      <a href="https://www.instagram.com/" target="_blank">Instagram</a>, 
+      <a href="https://www.facebook.com/" target="_blank">Facebook</a>, 
+      <a href="https://www.tiktok.com/" target="_blank">TikTok</a>, 
+      <a href="https://www.linkedin.com/company/linkedin/" target="_blank">LinkedIn</a>.
+    </p>
+  </div>
+</footer>
+
+<!-- Floating Arrows -->
+<div class="floating-arrows">
+  <button class="arrow-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">&#8679;</button>
+  <button class="arrow-btn" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});">&#8681;</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // 3D Tilt only for images
+  function apply3DTilt(selector) {
+    const elements = document.querySelectorAll(selector);
+    elements.forEach(el => {
+      el.addEventListener("mousemove", (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        el.style.transform = `rotateX(${y*15}deg) rotateY(${-x*15}deg) scale(1.05)`;
+      });
+      el.addEventListener("mouseleave", () => {
+        el.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
+      });
+    });
+  }
+  apply3DTilt(".about-img, .program-card img");
+</script>
+
+</body>
+</html>
